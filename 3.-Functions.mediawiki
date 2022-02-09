@@ -1,7 +1,6 @@
-== Functions ==
-- Check None data
+== IsNone ==
 <pre class="bash">
 >>> test=''
->>> km.IS(test).NONE()
+>>> km.IsNone(test)
 True
 </pre>
