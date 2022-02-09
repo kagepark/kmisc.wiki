@@ -1,0 +1,48 @@
+Import python module function
+
+== Simple Import ==
+<pre class="bash">
+>>> km.Import('os')
+</pre>
+
+== Import using python import command ==
+<pre class="bash">
+>>> km.Import('import os')
+>>> km.Import('import os as oss')
+>>> km.Import('from os import path')
+</pre>
+
+== Install and Import ==
+If not found the module then automatically install the module and import
+<pre class="bash">
+>>> km.Import('ricloud')
+Collecting ricloud
+  Downloading ricloud-3.2.0.tar.gz (19 kB)
+  Preparing metadata (setup.py) ... done
+~~~
+Successfully installed ricloud-3.2.0
+>>> globals()
+{'__name__': '__main__', '__doc__': None, '__package__': None, '__loader__': <class '_frozen_importlib.BuiltinImporter'>, '__spec__': None, '__annotations__': {}, '__builtins__': <module 'builtins' (built-in)>, 'km': <module 'kmisc' from '/usr/lib/python3.6/site-packages/kmisc/__init__.py'>, 'ricloud': <module 'ricloud' from '/usr/lib/python3.6/site-packages/ricloud/__init__.py'>}
+</pre>
+
+== Install a package in my account when not installed  ==
+<pre class="bash">
+>>> km.Import('ricloud',install_account='user')
+</pre>
+
+== Reload when already loaded  ==
+<pre class="bash">
+>>> km.Import('ricloud',reload=True)
+>>> km.Import('ricloud',reload=True,force=True)
+</pre>
+
+== Unload when already loaded  ==
+<pre class="bash">
+>>> km.Import('ricloud',unload=True)
+</pre>
+
+== Load a custom module  ==
+<pre class="bash">
+>>> km.Import('ricloud',path='/my/custom:/module/path')
+</pre>
+
