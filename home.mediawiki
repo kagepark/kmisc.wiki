@@ -1,3 +1,4 @@
-Welcome to the kmisc wiki!
+Open Kage's useful miscellanies tools and class to the public. (Long time used and upgraded) 
+But, this is the developer version. So, suddenly it will be a big change when I got some more good ideas. I re-grouped to the library. 
 
 
