@@ -1,4 +1,19 @@
+== IsSame ==
+Check both data is same or not (kind of same)
+<pre class="bash">
+>>> km.IsSame(b'abC','abc')
+True
+>>> km.IsSame(1,'1')
+True
+>>> km.IsSame(1,'1',sense=True)
+Flase
+>>> km.IsSame(b'abC','abc',sense=True)
+False
+</pre>
+
 == IsNone ==
+Check the data is NONE(N/A) like as None, '', {}, [], ...
+Customizing NONE data area
 <pre class="bash">
 >>> test=''
 >>> km.IsNone(test)
