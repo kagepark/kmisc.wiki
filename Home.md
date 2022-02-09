@@ -12,11 +12,5 @@ $ python3
 >>> import kmisc as km
 </pre>
 
-== Functions ==
-- Check None data
-<pre class="bash">
->>> test=''
->>> km.IS(test).NONE()
-True
-</pre>
+
 
