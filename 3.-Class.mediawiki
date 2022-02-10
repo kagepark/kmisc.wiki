@@ -1,8 +1,7 @@
 == IS ==
 Check something
 
--- Py2() --
-
+- Py2()
 Check Python version 2
 <pre class="bash">
 $ python2
