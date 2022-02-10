@@ -22,12 +22,16 @@ Check the data is Integer or not
 <pre class="bash">
 >>> km.IS('3').Int()
 True
+>>> km.IS('3').Int(int)
+False
+>>> km.IS(3).Int(str)
+False
 </pre>
 
 === Bytes() ===
 Check the data is Bytes data or not
 
-=== Ipv4() ====
+=== Ipv4() ===
 Check the data is IP Address or not
 <pre class="bash">
 km>>> km.IS('127.0.0.1').Ipv4()
@@ -53,6 +57,7 @@ True
 
 === Ip_with_port() ===
 Check The IP is open with port number
+(The server running sshd and not running httpd)
 <pre class="bash">
 >>> km.IS('127.0.0.1').Ip_with_port(22)
 True
@@ -79,10 +84,162 @@ Check the IP is lost or not
 Check the IP is comback from lost
 
 === Rc() ===
-Check the return code is want code or not
+==== Check the return code is want code(type) or not ====
+Tuple type or dict type or Bool type or shell return code type(0,1)
+ex: km.IS(<return data>).Rc(<want checkup code>)
 <pre class="bash">
-
+>>> km.IS((0,'test')).Rc(chk=True)
+True
+>>> km.IS({'rc':True,'data':'test'}).Rc(chk=True)
+True
+>>> km.IS({'rc':False,'data':'test'}).Rc(chk=True)
+False
+>>> km.IS({'rc':1,'data':'test'}).Rc(chk=True)
+False
+>>> km.IS(False).Rc(chk=True)
+False
+>>> km.IS(True).Rc(chk=True)
+True
 </pre>
+==== customized checkup Type example add -1 to fail. ====
+ex: {'YOUR CODE':[Group,of,want,checkup,code,list],....}
+<pre class="bash">
+>>> km.IS(-1,rtd={'GOOD':[True,'Good','Ok','pass',0],'FAIL':[False,-1,'fail']}).Rc(chk=False)
+True
+</pre>
+
+==== Convert input data to your defined code ====
+<pre class="bash">
+>>> rt=True
+>>> km.IS(rt).Rc()
+'GOOD'
+</pre>
+
+=== Cancel() ===
+Check input data is cancel code or not
+<pre class="bash">
+import os
+def cancel_func():
+    if os.path.isfile('/tmp/cancel'):
+        return True
+    return False
+
+import time
+while True:
+    if km.IS().Cancel(cancel_func):
+        print('canceled')
+        break
+    print('.')
+    time.sleep(1)
+</pre>
+
+=== Linux() ===
+Check current OS is Linux based OS or not
+
+=== Function() ===
+Check the object is Function Object or not
+<pre class="bash">
+>>> def abc(): pass
+>>> km.IS('abc').Function()
+True
+>>> km.IS('abcd').Function()
+False
+>>> km.IS(abc).Function()
+True
+>>> class ABC:
+...    def mmm(): pass
+>>> km.IS('mmm').Function()
+False
+>>> km.IS('mmm').Function(obj=ABC)
+True
+</pre>
+
+=== Var() ===
+Check input is variable or not
+<pre class="bash">
+>>> km.IS('a').Var()
+False
+>>> a=1
+>>> km.IS('a').Var()
+True
+>>> def abc(a=1,b=2):
+...    pass
+... 
+>>> km.IS('a').Var(abc)
+True
+>>> km.IS('c').Var(abc)
+False
+</pre>
+
+=== Exec() ===
+Check input is executable file or not
+<pre class="bash">
+>>> km.IS('ls').Exec()
+True
+</pre>
+
+=== Same() ===
+Check both data is same data or not
+ - sense
+    - True : check capital and lowercase, and digital number and string number
+    - False(Default): just same data or not (nevermind for capital or lowercase and digital and string number)
+
+<pre class="bash">
+>>> km.IS(b'c').Same('c')
+True
+>>> km.IS('1').Same(1)
+True
+>>> km.IS('1').Same(1,sense=True)
+False
+>>> km.IS('C').Same('c')
+True
+>>> km.IS('C').Same('c',sense=True)
+False
+</pre>
+
+=== In() ===
+Check key or value in the dict, list or tuple then True, not then False
+<pre class="bash">
+>>> a={'a':1,'b':2}
+>>> b=[1,2,3,5]
+>>> km.IS('a').In(a)  # key 'a' is in dictionary a?
+True
+>>> km.IS(1).In(a,idx='a') # data 1 is same data of key 'a' in dictionary a?
+True
+>>> km.IS(3).In(b) # data 3 is in list b?
+True
+>>> km.IS(3).In(b,idx=2) # data 3 is same as index 2 of the list b?
+True
+</pre>
+
+=== NONE() ===
+input value is real None (N/A) ?
+customize NONE define
+ - space
+   - True: if only white space then NONE
+   - False(default): white space then not NONE
+ - chk_val=[None,'',0] : None, '', 0 then return True.
+<pre class="bash">
+>>> km.IS(0).NONE()
+False
+>>> km.IS(0).NONE(chk_val=[None,'',0])
+True
+>>> km.IS(' ').NONE()
+False
+>>> km.IS(' ').NONE(space=True)
+True
+>>> km.IS(None).NONE()
+True
+>>> km.IS('').NONE()
+True
+>>> km.IS([]).NONE()
+True
+>>> km.IS({}).NONE()
+True
+</pre>
+
+=== Bin() ===
+Same as Exec
 
 == FILE ==
 File handle 
