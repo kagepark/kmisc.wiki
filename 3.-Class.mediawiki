@@ -1,5 +1,8 @@
 == IS ==
 Check something
+-- Py2() --
+Check Python version 2
+
 
 == FILE ==
 File handle 
