@@ -2,7 +2,6 @@
 Check something
 
 === Py2() ===
-
 Check Python version 2
 <pre class="bash">
 $ python2
@@ -11,6 +10,78 @@ True
 $ python3
 >>> km.IS().Py2()
 False
+</pre>
+=== Py3() ===
+Check python3 version
+
+=== Int() ===
+Check the data is Integer or not
+- 'all' : check int, int string. default
+- 'str' : check int string only
+- 'int' : check int only
+<pre class="bash">
+>>> km.IS('3').Int()
+True
+</pre>
+
+=== Bytes() ===
+Check the data is Bytes data or not
+
+=== Ipv4() ====
+Check the data is IP Address or not
+<pre class="bash">
+km>>> km.IS('127.0.0.1').Ipv4()
+True
+>>> km.IS('127.0.0.256').Ipv4()
+False
+>>> km.IS('127.0.0.a').Ipv4()
+False
+</pre>
+
+=== Mac4() ===
+Check the data is Mac Address format ot not
+<pre class="bash">
+>>> km.IS('127.0.0.1').Mac4()
+False
+>>> km.IS('52:54:00:22:fa:b8').Mac4()
+True
+>>> km.IS('52540022fab8').Mac4()
+True
+>>> km.IS('52-54-00-22-fa-b8').Mac4()
+True
+</pre>
+
+=== Ip_with_port() ===
+Check The IP is open with port number
+<pre class="bash">
+>>> km.IS('127.0.0.1').Ip_with_port(22)
+True
+>>> km.IS('127.0.0.1').Ip_with_port(8080)
+False
+</pre>
+
+=== Xml() ===
+Check the file is XML file or not
+
+=== Json() ===
+Check the file is Json format or not
+
+=== Pickle() ===
+Check the file is Pickle File or not
+
+=== Matrix() ===
+Check the data is Matrix format or not
+
+=== Lost_network() ===
+Check the IP is lost or not
+
+=== Comback_network() ===
+Check the IP is comback from lost
+
+=== Rc() ===
+Check the return code is want code or not
+<pre class="bash">
+
 </pre>
 
 == FILE ==
