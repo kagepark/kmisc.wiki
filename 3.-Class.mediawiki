@@ -1,8 +1,17 @@
 == IS ==
 Check something
--- Py2() --
-Check Python version 2
 
+-- Py2() --
+
+Check Python version 2
+<pre class="bash">
+$ python2
+>>> km.IS().Py2()
+True
+$ python3
+>>> km.IS().Py2()
+False
+</pre>
 
 == FILE ==
 File handle 
