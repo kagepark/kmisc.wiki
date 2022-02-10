@@ -7,3 +7,62 @@ File handle
 == CONVERT == 
 Convert DATA
 
+== COLOR ==
+Color code
+
+== FIND ==
+Find a data
+
+== DIFF ==
+Similar as diff command
+
+== LIST ==
+Enhanced List class
+
+== STR ==
+Enhanced Str class
+
+== TIME ==
+Enhanced Time class
+
+== SHELL ==
+handle CLI Shell
+
+== BYTES ==
+handle bytes data
+
+== MAC ==
+Handle Mac address
+
+== VERSION ==
+Handle version 
+
+== IP == 
+Handle IP Address
+
+== GET ==
+Take a data from list,tuple,dict,string,...
+
+== HOST ==
+Handle Host Information
+
+== WEB ==
+Handle Web protocol
+
+== EMAIL ==
+Sending a email
+
+== ANSI ==
+handle Ansi Code
+
+== Multiprocessor ==
+Multiprocess handle
+
+== FUNCTION ==
+Handle Function
+
+== SCREEN ==
+Like as SOL screen log
+
+== CLI ==
+Handle Command Line Interface
