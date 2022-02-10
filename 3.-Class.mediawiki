@@ -86,7 +86,7 @@ Check the IP is comback from lost
 === Rc() ===
 ==== Check the return code is want code(type) or not ====
 Tuple type or dict type or Bool type or shell return code type(0,1)
-ex: km.IS(<return data>).Rc(<want checkup code>)
+ex: km.IS(RC).Rc(CHK_CODE)
 <pre class="bash">
 >>> km.IS((0,'test')).Rc(chk=True)
 True
